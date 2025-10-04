@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachers' Day Greeting</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated starry background */
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Floating particles */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(1px 1px at 15% 90%, white, transparent);
+      background-size: 200% 200%;
+      background-position: 0% 0%;
+      animation: floatParticles 20s ease-in-out infinite;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @keyframes floatParticles {
+      0%, 100% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+    }
+
+    /* Container with card style */
+    .container {
+      width: 100%;
+      max-width: 750px;
+      padding: clamp(35px, 5vw, 50px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                  0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      animation: slideUp 0.7s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* Title styling with gradient text */
+    h1 {
+      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* Language selection buttons */
+    .lang-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .lang-button {
+      padding: clamp(14px, 3vw, 18px) clamp(40px, 8vw, 60px);
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      min-width: clamp(140px, 35vw, 180px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lang-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .lang-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .lang-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .lang-button:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .english {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+
+    .arabic {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #fff;
+    }
+
+    /* Letter content */
+    .letter {
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+      line-height: 1.9;
+      color: #2d3748;
+      font-weight: 400;
+    }
+
+    .letter p {
+      margin-bottom: 22px;
+      text-align: left;
+      animation: fadeInText 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .letter p:nth-child(1) { animation-delay: 0.1s; }
+    .letter p:nth-child(2) { animation-delay: 0.2s; }
+    .letter p:nth-child(3) { animation-delay: 0.3s; }
+    .letter p:nth-child(4) { animation-delay: 0.4s; }
+    .letter p:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes fadeInText {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter p:last-child {
+      margin-bottom: 0;
+      margin-top: 35px;
+      color: #4a5568;
+    }
+
+    .letter strong {
+      color: #1a202c;
+      font-weight: 600;
+    }
+
+    /* Arabic text styling */
+    .arabic-text {
+      direction: rtl;
+      font-family: 'Tahoma', 'Arial', sans-serif;
+    }
+
+    .arabic-text p {
+      text-align: right;
+    }
+
+    /* Back button */
+    .back-button {
+      display: inline-block;
+      margin-top: 35px;
+      padding: clamp(12px, 2.5vw, 15px) clamp(28px, 6vw, 40px);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .back-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+    }
+
+    .back-button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Hidden state */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Decorative elements */
+    .decoration {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.1;
+    }
+
+    .decoration.top-left {
+      top: -50px;
+      left: -50px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #667eea 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .decoration.bottom-right {
+      bottom: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #f093fb 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite 2s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.1; }
+      50% { transform: scale(1.2); opacity: 0.15; }
+    }
+
+    /* Responsive design */
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      .lang-buttons {
+        gap: 15px;
+      }
+
+      .letter p {
+        margin-bottom: 18px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        padding: 30px 25px;
+      }
+
+      .lang-button {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+      }
+      
+      body::before,
+      .decoration,
+      .back-button {
+        display: none;
+      }
+      
+      .container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="content">
+    <div class="decoration top-left"></div>
+    <div class="decoration bottom-right"></div>
+
+    <!-- Language selection page -->
+    <div id="language-selection">
+      <h1>Select Your Language<br>اختر لغتك</h1>
+      <div class="lang-buttons">
+        <button class="lang-button english" onclick="showLetter('en')">
+          <span style="position: relative; z-index: 1;">English</span>
+        </button>
+        <button class="lang-button arabic" onclick="showLetter('ar')">
+          <span style="position: relative; z-index: 1;">العربية</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- English letter -->
+    <div id="english-letter" class="hidden">
+      <div class="letter">
+        <p><strong>Dear Teachers,</strong></p>
+        <p>On this special day, I would like to express my deepest gratitude to all my teachers for your dedication, patience, and guidance. You are the reason we grow not only in knowledge but also in character. Every lesson you teach, every word of encouragement you give, inspires us to aim higher and believe in ourselves.</p>
+        <p>Thank you for always supporting us, understanding our challenges, and helping us become better students and better people. Your hard work and kindness make a lasting difference in our lives.</p>
+        <p>Wishing you all a very Happy Teachers' Day! You truly deserve our respect, love, and appreciation—today and always.</p>
+        <p><strong>With heartfelt thanks,<br>Mohammed Zuhair Ali<br>Grade 11-B</strong></p>
+      </div>
+      <button class="back-button" onclick="goBack()">← Back</button>
+    </div>
+
+    <!-- Arabic letter -->
+    <div id="arabic-letter" class="hidden">
+      <div class="letter arabic-text">
+        <p><strong>أعزائي المعلمون،</strong></p>
+        <p>في هذا اليوم المميز، أود أن أعبر عن خالص امتناني لجميع معلميني على تفانيكم وصبركم وإرشادكم. أنتم السبب في نموّنا ليس فقط في المعرفة، بل وأيضًا في الشخصية. كل درس تُعلّمونه، وكل كلمة تشجيع تُقدّمونها، تلهمنا لنطمح للأفضل ونؤمن بأنفسنا.</p>
+        <p>شكرًا لكم على دعمكم لنا دائمًا، وفهمكم لتحدياتنا، ومساعدتنا على أن نصبح طلابًا وأشخاصًا أفضل. إن جهودكم وطيب قلوبكم تحدث فرقًا دائمًا في حياتنا.</p>
+        <p>أتمنى لكم جميعًا عيد معلم سعيد! أنتم تستحقون احترامنا، حبنا، وتقديرنا—اليوم ودائمًا.</p>
+        <p><strong>مع خالص الشكر،<br>محمد زهير علي<br>الصف 11-ب</strong></p>
+      </div>
+      <button class="back-button" onclick="goBack()">→ رجوع</button>
+    </div>
+  </div>
+
+  <script>
+    function showLetter(lang) {
+      const languageSelection = document.getElementById('language-selection');
+      const englishLetter = document.getElementById('english-letter');
+      const arabicLetter = document.getElementById('arabic-letter');
+      
+      languageSelection.classList.add('hidden');
+      
+      if(lang === 'en'){
+        englishLetter.classList.remove('hidden');
+      } else if(lang === 'ar'){
+        arabicLetter.classList.remove('hidden');
+      }
+    }
+
+    function goBack() {
+      const languageSelection = document.getElementById('language-selection');
+      const englishLetter = document.getElementById('english-letter');
+      const arabicLetter = document.getElementById('arabic-letter');
+      
+      englishLetter.classList.add('hidden');
+      arabicLetter.classList.add('hidden');
+      languageSelection.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
